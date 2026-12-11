@@ -1,0 +1,13 @@
+name = "plotagem-frota"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+# Bucket do R2 com as fotos (substitui o Netlify Blobs). Crie com:  npx wrangler r2 bucket create wrap-photos
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "wrap-photos"
+
+# Segredos (não ficam neste arquivo): DATABASE_URL (obrigatório), SESSION_SECRET, ADMIN_USER, ADMIN_PASSWORD.
+# Produção:  npx wrangler pages secret put DATABASE_URL --project-name plotagem-frota
+# Local:     copie .dev.vars.example para .dev.vars
